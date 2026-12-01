@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Incidencias del Centro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>Incidencias del Centro</h1>
+            <div id="sesion-info" class="sesion-info hidden">
+                <span id="usuario-actual"></span>
+                <button id="btn-logout" type="button" class="btn-secundario">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="alerta" class="alerta hidden"></div>
+
+        <section id="seccion-auth" class="grid-auth">
+            <div class="tarjeta">
+                <h2>Iniciar sesión</h2>
+                <form id="form-login">
+                    <label for="login-username">Usuario</label>
+                    <input id="login-username" type="text" required>
+
+                    <label for="login-password">Contraseña</label>
+                    <input id="login-password" type="password" required>
+
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Registro</h2>
+                <form id="form-registro">
+                    <label for="reg-username">Usuario</label>
+                    <input id="reg-username" type="text" minlength="3" required>
+
+                    <label for="reg-nombre">Nombre completo</label>
+                    <input id="reg-nombre" type="text" required>
+
+                    <label for="reg-password">Contraseña</label>
+                    <input id="reg-password" type="password" minlength="4" required>
+
+                    <button type="submit">Registrarse</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="seccion-app" class="hidden">
+            <div class="tarjeta">
+                <h2>Nueva incidencia</h2>
+                <form id="form-incidencia">
+                    <label for="inc-titulo">Título</label>
+                    <input id="inc-titulo" type="text" maxlength="150" required placeholder="Ej. Proyector del aula 204 sin señal">
+
+                    <label for="inc-descripcion">Descripción</label>
+                    <textarea id="inc-descripcion" rows="3" maxlength="1000" required placeholder="Describe el problema con detalle"></textarea>
+
+                    <button type="submit">Registrar incidencia</button>
+                </form>
+            </div>
+
+            <div class="tarjeta">
+                <div class="cabecera-seccion">
+                    <h2>Listado de incidencias</h2>
+                    <button id="btn-recargar-incidencias" type="button" class="btn-secundario">Recargar</button>
+                </div>
+
+                <form id="form-buscar-id" class="busqueda-inline">
+                    <input id="buscar-id-input" type="number" min="1" placeholder="Consultar incidencia por ID...">
+                    <button type="submit" class="btn-secundario">Buscar por ID</button>
+                </form>
+                <div id="detalle-incidencia" class="detalle hidden"></div>
+
+                <div id="lista-incidencias" class="lista"></div>
+            </div>
+
+            <div id="panel-admin" class="tarjeta hidden">
+                <div class="cabecera-seccion">
+                    <h2>Administración de usuarios</h2>
+                    <button id="btn-recargar-usuarios" type="button" class="btn-secundario">Recargar usuarios</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Nombre</th>
+                            <th>Rol actual</th>
+                            <th>Cambiar rol</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-usuarios"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+header {
+    background-color: #1f3a5f;
+    color: #fff;
+    padding: 1rem 1.5rem;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.sesion-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+main {
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.grid-auth {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid #dce1e7;
+    border-radius: 6px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #1f3a5f;
+}
+
+label {
+    display: block;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #bfc7d1;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.55rem 1rem;
+    background-color: #1f3a5f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+button:hover {
+    background-color: #162b47;
+}
+
+.btn-secundario {
+    background-color: #5c6b7a;
+    margin-top: 0;
+}
+
+.btn-secundario:hover {
+    background-color: #465360;
+}
+
+.btn-peligro {
+    background-color: #b3261e;
+    margin-top: 0;
+}
+
+.btn-peligro:hover {
+    background-color: #8c1d18;
+}
+
+.cabecera-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.busqueda-inline {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.busqueda-inline input {
+    max-width: 240px;
+}
+
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.incidencia-item {
+    border: 1px solid #dce1e7;
+    border-radius: 5px;
+    padding: 0.9rem;
+    background-color: #fafbfc;
+}
+
+.incidencia-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.incidencia-meta {
+    font-size: 0.82rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+.incidencia-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.incidencia-acciones select {
+    width: auto;
+}
+
+.incidencia-acciones button {
+    margin-top: 0;
+}
+
+.estado {
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.estado-ABIERTA {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+}
+
+.estado-EN_PROCESO {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.estado-RESUELTA {
+    background-color: #def7ec;
+    color: #03543f;
+}
+
+.alerta {
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+}
+
+.alerta-error {
+    background-color: #fde8e8;
+    border: 1px solid #f5b7b1;
+    color: #842029;
+}
+
+.alerta-ok {
+    background-color: #def7ec;
+    border: 1px solid #a7f3d0;
+    color: #03543f;
+}
+
+.detalle {
+    border: 1px solid #1f3a5f;
+    background-color: #eef3f8;
+    padding: 0.8rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.55rem;
+    border-bottom: 1px solid #dce1e7;
+}
+
+.acciones-rol {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.acciones-rol select {
+    width: auto;
+}
+
+.acciones-rol button {
+    margin-top: 0;
+}
+
+.hidden {
+    display: none;
+}
