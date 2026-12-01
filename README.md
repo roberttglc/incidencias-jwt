@@ -29,11 +29,6 @@ UPDATE usuarios SET rol = 'ROLE_ADMIN' WHERE username = 'admin';
 ```
 Vuelve a iniciar sesión con ese usuario para obtener el token actualizado.
 
-Para ejecutar los tests (usan H2 en memoria):
-```powershell
-.\mvnw.cmd test
-```
-
 ## Endpoints principales
 
 | Método | Ruta | Permisos |
@@ -53,12 +48,10 @@ Para ejecutar los tests (usan H2 en memoria):
 - **Herramienta**: Asistente integrado en el IDE (herramienta orientada al desarrollo).
 - **Prompts principales utilizados**:
   - *"Ayúdame a crear un frontend básico en HTML y JS puro para probar el login con JWT, listar incidencias y cambiar estados según el rol."*
-  - *"En Spring Boot 4.2 me falla `@AutoConfigureMockMvc` en los tests de integración, ¿cómo configuro `MockMvc` con Spring Security?"*
   - *"El servicio MySQL84 de Windows se detiene al iniciarlo y en el `.err` sale `ibdata1 must be writable`, ¿cómo lo soluciono?"*
 
 ## Problemas encontrados y decisiones técnicas
 
 - **Autoría en incidencias**: En `IncidenciaService` se obtiene el autor desde el usuario autenticado (`@AuthenticationPrincipal`) y al consultar por ID se comprueba que coincida con el autor si su rol es `ROLE_USER`, lanzando `AccessDeniedException` (403) en caso contrario.
 - **Respuestas 401 y 403**: Se configuraron `authenticationEntryPoint` (401 cuando falta el token o es inválido) y `accessDeniedHandler` (403 cuando faltan permisos) en `SecurityConfig`.
-- **Tests de integración**: Al usar Spring Boot 4.2.0 se inicializó `MockMvc` con `MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build()` sobre H2 en memoria para no depender de MySQL en los tests.
 - **Conexión a MySQL en local**: Hubo que iniciar el servicio de MySQL y ajustar la contraseña de `root` en `application.properties`.
